@@ -656,8 +656,8 @@
   // ---------- 영상 아바타·목소리(2026-10-31) ----------
   // 초상 한 장으로 OmniHuman 이 만든 「듣기」「말하기」 영상을 번갈아 돌린다 — 처음 만들 때만 비용, 재생은 무료.
   // 목소리는 대화 서버 /api/tts(Edge TTS, 무료). 기본 v4 Florian, 한 과목에 여럿이면 나눔(교수 지시 10-31).
-  const VIDEO = new Set(["kant", "leibniz", "hobbes", "barthes", "derrida", "foucault", "erasmus", "luther", "lee", "saussure", "levistrauss", "darwin", "aristotle", "neill", "pestalozzi", "hume", "locke", "berkeley", "bentham", "mill", "descartes", "spinoza", "arnold", "leavis", "williams", "marx", "gramsci", "adorno", "freud", "jung", "socrates", "plato", "rousseau", "gage", "epicurus", "butler", "boas", "duchamp", "elias", "hoggart", "althusser", "baudrillard", "benjamin", "aquinas", "dewey", "rawls", "nozick"]);
-  const VOICE = { kant: "v5", leibniz: "v4", hobbes: "v1", barthes: "v4", derrida: "v2", foucault: "v1", erasmus: "v4", luther: "v1", lee: "v5", saussure: "v5", levistrauss: "v4o", darwin: "v4", aristotle: "v2", neill: "v5", pestalozzi: "v4", hume: "v2", locke: "v4", berkeley: "v1", bentham: "v4", mill: "v1", descartes: "v1", spinoza: "v2", arnold: "v5", leavis: "v1", williams: "v2", marx: "v5", gramsci: "v1", adorno: "v1", freud: "v5", jung: "v2", socrates: "v5", plato: "v2", rousseau: "v1", gage: "v1", epicurus: "v2", butler: "v5", boas: "v2", duchamp: "v5", elias: "v2", hoggart: "v1", althusser: "v5", baudrillard: "v2", benjamin: "v1", aquinas: "v2", dewey: "v1", rawls: "v2", nozick: "v5" };
+  const VIDEO = new Set(["kant", "leibniz", "hobbes", "barthes", "derrida", "foucault", "erasmus", "luther", "lee", "saussure", "levistrauss", "darwin", "aristotle", "neill", "pestalozzi", "hume", "locke", "berkeley", "bentham", "mill", "descartes", "spinoza", "arnold", "leavis", "williams", "marx", "gramsci", "adorno", "freud", "jung", "socrates", "plato", "rousseau", "gage", "epicurus", "butler", "boas", "duchamp", "elias", "hoggart", "althusser", "baudrillard", "benjamin", "aquinas", "dewey", "rawls", "nozick", "schelling", "hegel"]);
+  const VOICE = { kant: "v5", leibniz: "v4", hobbes: "v1", barthes: "v4", derrida: "v2", foucault: "v1", erasmus: "v4", luther: "v1", lee: "v5", saussure: "v5", levistrauss: "v4o", darwin: "v4", aristotle: "v2", neill: "v5", pestalozzi: "v4", hume: "v2", locke: "v4", berkeley: "v1", bentham: "v4", mill: "v1", descartes: "v1", spinoza: "v2", arnold: "v5", leavis: "v1", williams: "v2", marx: "v5", gramsci: "v1", adorno: "v1", freud: "v5", jung: "v2", socrates: "v5", plato: "v2", rousseau: "v1", gage: "v1", epicurus: "v2", butler: "v5", boas: "v2", duchamp: "v5", elias: "v2", hoggart: "v1", althusser: "v5", baudrillard: "v2", benjamin: "v1", aquinas: "v2", dewey: "v1", rawls: "v2", nozick: "v5", schelling: "v1", hegel: "v5" };
   const voiceOf = (id) => VOICE[id] || "v4";
   window.PhiloAvatarVideo = VIDEO; // 왼쪽 인물 목록도 영상 인물은 정지 사진(avatars/<id>.jpg)으로
 
@@ -833,7 +833,7 @@
       box.onmouseleave = () => paint(0, "hov");
     }
     function bubble(text) { const b = $("#avBubble"); b.hidden = !text; b.textContent = text || ""; }
-    function add(html, cls) { const d = document.createElement("div"); d.className = "av-msg " + cls; d.innerHTML = html; $("#avLog").append(d); d.scrollIntoView({ block: "end" }); return d; }
+    function add(html, cls) { const d = document.createElement("div"); d.className = "av-msg " + cls; d.innerHTML = html; const L = $("#avLog"); L.append(d); requestAnimationFrame(() => { L.scrollTop = L.scrollHeight; }); return d; }
     function touch() { last = Date.now(); bubble(""); }
 
     $("#avVoice").onclick = () => {
@@ -871,7 +871,7 @@
         if (r.sources?.length) h += `<div class="src">근거: ${r.sources.map((s) => r.prepared_label ? esc(s.locator) : `${s.week}주 ${esc(s.locator)}`).join(" · ")}</div>`;
         if (r.rid && window.PHILO_API_BASE) // 만족도: 별 5개 중 원하는 곳을 누르면 바로 저장(다시 누르면 고침)
           h += `<div class="rate" data-rid="${esc(r.rid)}"><span class="rate-l">이 답변은 어땠나요?</span>${[1, 2, 3, 4, 5].map((i) => `<button type="button" data-s="${i}" aria-label="별 ${i}개">★</button>`).join("")}<span class="rate-msg"></span></div>`;
-        wait.innerHTML = h;
+        wait.innerHTML = h; { const L = $("#avLog"); requestAnimationFrame(() => { L.scrollTop = Math.max(0, wait.offsetTop - L.offsetTop - 8); }); }
         wireRating(wait.querySelector(".rate"));
         wait.querySelectorAll(".av-slides [data-img]").forEach((f) => { f.onclick = () => window.lightbox && window.lightbox(f.dataset.img); });
         if (window.refreshCounts) window.refreshCounts();

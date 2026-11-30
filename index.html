@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>철학으로 읽는 사회와 문화 · 학습 도우미</title>
 <script src="vendor/vis-network.min.js"></script>
-<script src="avatar.js?v=1795575140"></script>
-<script src="quiz.js?v=1795575140" defer></script>
+<script src="avatar.js?v=1796011181"></script>
+<script src="quiz.js?v=1796011181" defer></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
 <style>
@@ -282,9 +282,9 @@ textarea{flex:1;resize:none;height:48px;padding:11px 12px;border:1px solid var(-
   #avatar:not(.open) .av-ex button{flex-shrink:0;white-space:nowrap;border-radius:16px;padding:5px 11px;font-size:13px}
   #avatar .av-form{grid-area:form;margin:4px 0 0;padding:0;border:0}
   .av-toggle{display:inline-block;border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;padding:0 4px}
-  #avatar.open{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"face head" "log log" "form form";height:78vh}
+  #avatar.open{grid-template-columns:64px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"face head" "log log" "form form";height:78vh;height:78dvh;max-height:78dvh}
   #avatar.open .av-face{width:64px}
-  #avatar.open .av-log{display:block;grid-area:log;max-height:none;min-height:0;overflow:auto;margin-top:6px}
+  #avatar.open .av-log{display:block;grid-area:log;align-self:stretch;max-height:none;min-height:0;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;margin-top:6px}
   #avatar.open .av-form{padding-top:8px;border-top:1px solid var(--line)}
   /* 철학자 고르기 — 탭 아래 가로 칩 줄 */
   #phbar{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;border-bottom:1px solid var(--line);background:var(--panel);scrollbar-width:none}
